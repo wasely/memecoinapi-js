@@ -8,6 +8,8 @@ new launches, bonding-curve progress, holders, bubble maps, safety scores, price
 - Pricing: https://memecoinapi.com/pricing/
 - MCP server for AI tools: https://memecoinapi.com/mcp/
 
+![memecoinapi](media/1-home.png)
+
 No dependencies, one file, works anywhere `fetch` does (Node 18+, Bun, Deno, browsers, Workers).
 `index.js` is generated from memecoinapi's own endpoint list, so it has exactly the endpoints the API has.
 
