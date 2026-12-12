@@ -1,0 +1,15 @@
+{
+  "name": "memecoinapi",
+  "version": "0.1.0",
+  "description": "Official JavaScript client for memecoinapi (memecoinapi.com): pump.fun launches, holders, bubble maps, safety scores and live streams as one method each.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": { ".": "./index.js", "./endpoints.json": "./endpoints.json" },
+  "files": ["index.js", "endpoints.json", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/sdk.test.mjs" },
+  "homepage": "https://memecoinapi.com",
+  "repository": { "type": "git", "url": "https://github.com/wasely/memecoinapi-js" },
+  "keywords": ["memecoinapi", "memecoin api", "memecoin", "solana", "pump.fun", "meme coin", "api", "sdk", "bubble map", "rug check"],
+  "license": "MIT"
+}

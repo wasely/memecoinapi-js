@@ -1,0 +1,1305 @@
+[
+ {
+  "id": "memecoin.recent",
+  "method_name": "recent",
+  "method": "GET",
+  "path": "/v1/memecoin/recent",
+  "group": "Launches",
+  "what": "The newest coins on every launchpad (pump.fun, LetsBonk, Bags, Meteora…), newest first.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "launchpad",
+    "type": "string",
+    "required": false,
+    "in": "query"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.new-pools",
+  "method_name": "newPools",
+  "method": "GET",
+  "path": "/v1/memecoin/new-pools",
+  "group": "Launches",
+  "what": "The newest trading pools opened on Solana DEXs and launchpads in the last minutes.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.launch-rate",
+  "method_name": "launchRate",
+  "method": "GET",
+  "path": "/v1/memecoin/launch-rate",
+  "group": "Launches",
+  "what": "How many coins pump.fun is launching and graduating per hour right now.",
+  "price": 0.002,
+  "params": []
+ },
+ {
+  "id": "memecoin.launch",
+  "method_name": "launch",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/launch",
+  "group": "Launches",
+  "what": "How a pump.fun coin was born: its create transaction, creator's first buy, and who bought in its first blocks.",
+  "price": 0.003,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.bundles",
+  "method_name": "bundles",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/bundles",
+  "group": "Launches",
+  "what": "Wallets that bought in the coin's launch block (bundlers) or the next two blocks (snipers).",
+  "price": 0.003,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.first-buyers",
+  "method_name": "firstBuyers",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/first-buyers",
+  "group": "Launches",
+  "what": "The first wallets that bought a pump.fun coin, in order, with what each paid and its % of supply.",
+  "price": 0.004,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.snipers",
+  "method_name": "snipers",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/snipers",
+  "group": "Launches",
+  "what": "Wallets that bought in the coin's creation block or the next few, with the % of supply each took.",
+  "price": 0.004,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   },
+   {
+    "name": "slots",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.launches",
+  "method_name": "launches",
+  "method": "GET",
+  "path": "/v1/memecoin/launches",
+  "group": "Launches",
+  "what": "The newest coins created on pump.fun: who made each, how far along the curve it is, its market cap.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.graduating",
+  "method_name": "graduating",
+  "method": "GET",
+  "path": "/v1/memecoin/graduating",
+  "group": "Launches",
+  "what": "Coins about to leave the pump.fun curve: 80 %+ sold, launched in the last 24 hours, closest first.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.graduated",
+  "method_name": "graduated",
+  "method": "GET",
+  "path": "/v1/memecoin/graduated",
+  "group": "Launches",
+  "what": "Coins that just finished the pump.fun curve and now trade in a PumpSwap pool, newest first.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.stream-recent",
+  "method_name": "streamRecent",
+  "method": "GET",
+  "path": "/v1/memecoin/stream/recent",
+  "group": "Stream",
+  "what": "The stream's last events over plain HTTP: the newest launches or graduations, up to 300.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "type",
+    "type": "string",
+    "required": false,
+    "in": "query"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.curve",
+  "method_name": "curve",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/curve",
+  "group": "Curve",
+  "what": "A coin's bonding curve read from chain: reserves, price, progress, what is left to graduate.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.curve-progress",
+  "method_name": "curveProgress",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/curve/progress",
+  "group": "Curve",
+  "what": "How far along its bonding curve a coin is, in %, and how much more must be bought to graduate.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.is-graduated",
+  "method_name": "isGraduated",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/curve/graduated",
+  "group": "Curve",
+  "what": "Whether a coin has left its bonding curve, and which pool it trades in now when the pad says.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.curve-buy",
+  "method_name": "curveBuy",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/curve/buy",
+  "group": "Curve",
+  "what": "Tokens a buy of this size gets from the bonding curve right now, by the curve's own math, before fees.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   },
+   {
+    "name": "amount",
+    "type": "number",
+    "required": true,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.curve-sell",
+  "method_name": "curveSell",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/curve/sell",
+  "group": "Curve",
+  "what": "What selling this many tokens into the bonding curve pays right now, by the curve's own math, before fees.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   },
+   {
+    "name": "amount",
+    "type": "number",
+    "required": true,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.token",
+  "method_name": "token",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint",
+  "group": "Token",
+  "what": "Everything about one coin in one call: price, market cap, holders, launchpad, stage, links.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.price",
+  "method_name": "price",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/price",
+  "group": "Token",
+  "what": "The coin's price in USD and SOL right now, with its 24-hour change.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.ath",
+  "method_name": "ath",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/ath",
+  "group": "Token",
+  "what": "The highest price and market cap the coin ever traded at, and how far below it is now.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.candles",
+  "method_name": "candles",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/candles",
+  "group": "Token",
+  "what": "Open, high, low, close and volume candles for the coin's main pool.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   },
+   {
+    "name": "interval",
+    "type": "string",
+    "required": false,
+    "in": "query"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.metadata",
+  "method_name": "metadata",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/metadata",
+  "group": "Token",
+  "what": "The coin's on-chain name, ticker and metadata file: description, image and links its creator wrote.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.socials",
+  "method_name": "socials",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/socials",
+  "group": "Token",
+  "what": "The coin's website, X and Telegram links, from its metadata and its listings.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.age",
+  "method_name": "age",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/age",
+  "group": "Token",
+  "what": "When the coin was created and when it graduated, with its age in minutes.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.supply",
+  "method_name": "supply",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/supply",
+  "group": "Token",
+  "what": "Total supply, decimals, and how much is still unsold on the pump.fun curve.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.holder-count",
+  "method_name": "holderCount",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/holder-count",
+  "group": "Token",
+  "what": "How many wallets hold the coin, and how much the top 10, 20 and 40 hold together.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.pools",
+  "method_name": "pools",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/pools",
+  "group": "Token",
+  "what": "Every pool the coin trades in, deepest first: DEX, liquidity, 24-hour volume.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.liquidity",
+  "method_name": "liquidity",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/liquidity",
+  "group": "Token",
+  "what": "How many dollars sit in the coin's pools, in total and in its deepest one.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.volume",
+  "method_name": "volume",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/volume",
+  "group": "Token",
+  "what": "Buy and sell volume, buy and sell counts, and the buy ratio over 5m, 1h, 6h and 24h.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.traders",
+  "method_name": "traders",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/traders",
+  "group": "Token",
+  "what": "How many wallets traded the coin, net buyers, and buyers Jupiter rates as real (organic).",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.trades",
+  "method_name": "trades",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/trades",
+  "group": "Token",
+  "what": "The coin's latest trades in its main pool: wallet, buy or sell, size in USD, time.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   },
+   {
+    "name": "min_usd",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.dex-paid",
+  "method_name": "dexPaid",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/dex-paid",
+  "group": "Token",
+  "what": "Whether the team paid DexScreener for a profile, ads or boosts, and when.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.theme",
+  "method_name": "theme",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/theme",
+  "group": "Token",
+  "what": "What the coin is about (dogs, AI, politics…), from the words in its name and description.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.copycats",
+  "method_name": "copycats",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/copycats",
+  "group": "Token",
+  "what": "Other coins using the same ticker or name, oldest first, so you can tell the original.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.tokens",
+  "method_name": "tokens",
+  "method": "POST",
+  "path": "/v1/memecoin/tokens",
+  "group": "Token",
+  "what": "Up to 50 coins in one call: price, market cap, liquidity, volume, holders and launchpad for each.",
+  "price": 0.01,
+  "params": [
+   {
+    "name": "mints",
+    "type": "object",
+    "required": true,
+    "in": "body"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.prices",
+  "method_name": "prices",
+  "method": "POST",
+  "path": "/v1/memecoin/prices",
+  "group": "Token",
+  "what": "The price of up to 50 coins in one call, in USD and SOL, with each one's 24-hour change.",
+  "price": 0.003,
+  "params": [
+   {
+    "name": "mints",
+    "type": "object",
+    "required": true,
+    "in": "body"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.trending",
+  "method_name": "trending",
+  "method": "GET",
+  "path": "/v1/memecoin/trending",
+  "group": "Market",
+  "what": "The memecoins trending on Jupiter right now, launchpad coins only.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "window",
+    "type": "string",
+    "required": false,
+    "in": "query"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.top-volume",
+  "method_name": "topVolume",
+  "method": "GET",
+  "path": "/v1/memecoin/top-volume",
+  "group": "Market",
+  "what": "The memecoins with the most dollars traded in the window.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "window",
+    "type": "string",
+    "required": false,
+    "in": "query"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.organic",
+  "method_name": "organic",
+  "method": "GET",
+  "path": "/v1/memecoin/organic",
+  "group": "Market",
+  "what": "Memecoins with the most real (not bot) trading, by Jupiter's organic score.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "window",
+    "type": "string",
+    "required": false,
+    "in": "query"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.gainers",
+  "method_name": "gainers",
+  "method": "GET",
+  "path": "/v1/memecoin/gainers",
+  "group": "Market",
+  "what": "The memecoins up the most in the window, among those with real volume.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "window",
+    "type": "string",
+    "required": false,
+    "in": "query"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.losers",
+  "method_name": "losers",
+  "method": "GET",
+  "path": "/v1/memecoin/losers",
+  "group": "Market",
+  "what": "The memecoins down the most in the window, among those with real volume.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "window",
+    "type": "string",
+    "required": false,
+    "in": "query"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.boosted",
+  "method_name": "boosted",
+  "method": "GET",
+  "path": "/v1/memecoin/boosted",
+  "group": "Market",
+  "what": "Coins whose teams paid DexScreener for boosts (promotion), biggest spend first.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.profiles",
+  "method_name": "profiles",
+  "method": "GET",
+  "path": "/v1/memecoin/profiles",
+  "group": "Market",
+  "what": "Coins that just paid for a DexScreener profile (a sign the team is still active).",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.takeovers",
+  "method_name": "takeovers",
+  "method": "GET",
+  "path": "/v1/memecoin/takeovers",
+  "group": "Market",
+  "what": "Coins whose creator left and the community took over (a CTO), newest first.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.search",
+  "method_name": "search",
+  "method": "GET",
+  "path": "/v1/memecoin/search",
+  "group": "Market",
+  "what": "Find memecoins by name or ticker, most liquid first.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "q",
+    "type": "string",
+    "required": true,
+    "in": "query"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.narratives",
+  "method_name": "narratives",
+  "method": "GET",
+  "path": "/v1/memecoin/narratives",
+  "group": "Market",
+  "what": "What people are launching coins about right now: themes of the newest pump.fun launches.",
+  "price": 0.002,
+  "params": []
+ },
+ {
+  "id": "memecoin.audit",
+  "method_name": "audit",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/audit",
+  "group": "Safety",
+  "what": "The fast checks in one call: mint and freeze authority, top-10 share, creator share and history.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.authorities",
+  "method_name": "authorities",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/authorities",
+  "group": "Safety",
+  "what": "Who can print more of the coin or freeze holders, read from the mint itself, plus Token-2022 extras.",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.warnings",
+  "method_name": "warnings",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/warnings",
+  "group": "Safety",
+  "what": "The warnings Jupiter shows before a swap of this coin (unverified, new, low liquidity…).",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.sell-test",
+  "method_name": "sellTest",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/sell-test",
+  "group": "Safety",
+  "what": "Whether you could sell right now: quotes a 0.1 SOL buy and selling it straight back.",
+  "price": 0.003,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.holders-top",
+  "method_name": "holdersTop",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/holders/top",
+  "group": "Safety",
+  "what": "The 20 largest holders with their % of supply, flagged when one is the curve, a pool or the dev.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.safety",
+  "method_name": "safety",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/safety",
+  "group": "Safety",
+  "what": "One 0-100 score for how likely you can sell this coin after buying it, with the plain facts behind it.",
+  "price": 0.005,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.holders",
+  "method_name": "holders",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/holders",
+  "group": "Safety",
+  "what": "Who holds this coin: the top wallets with their %, the creator, launch-block buyers and brand-new wallets.",
+  "price": 0.003,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.coin-creator",
+  "method_name": "coinCreator",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/creator",
+  "group": "People",
+  "what": "Who made this coin and how many coins they made and graduated before.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.creator-coins",
+  "method_name": "creatorCoins",
+  "method": "GET",
+  "path": "/v1/memecoin/creator/:wallet/coins",
+  "group": "People",
+  "what": "Every pump.fun coin a wallet created, newest first, with each one's stage and market cap.",
+  "price": 0.003,
+  "params": [
+   {
+    "name": "wallet",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.creator-rewards",
+  "method_name": "creatorRewards",
+  "method": "GET",
+  "path": "/v1/memecoin/creator/:wallet/rewards",
+  "group": "People",
+  "what": "The SOL in fees pump.fun owes this creator that they have not claimed yet.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "wallet",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.creator-trades",
+  "method_name": "creatorTrades",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/creator-trades",
+  "group": "People",
+  "what": "Every buy and sell the coin's creator made of it: did the dev sell?",
+  "price": 0.003,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.creator",
+  "method_name": "creator",
+  "method": "GET",
+  "path": "/v1/memecoin/creator/:wallet",
+  "group": "People",
+  "what": "Every pump.fun coin this wallet created: how many, how many graduated, how many went to zero.",
+  "price": 0.003,
+  "params": [
+   {
+    "name": "wallet",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.wallet-holdings",
+  "method_name": "walletHoldings",
+  "method": "GET",
+  "path": "/v1/memecoin/wallet/:wallet/holdings",
+  "group": "Wallet",
+  "what": "The memecoins a wallet holds right now, with what each is worth.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "wallet",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   },
+   {
+    "name": "all",
+    "type": "boolean",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.wallet-trades",
+  "method_name": "walletTrades",
+  "method": "GET",
+  "path": "/v1/memecoin/wallet/:wallet/trades",
+  "group": "Wallet",
+  "what": "A wallet's latest memecoin buys and sells, from its own transactions.",
+  "price": 0.003,
+  "params": [
+   {
+    "name": "wallet",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.wallet-pnl",
+  "method_name": "walletPnl",
+  "method": "GET",
+  "path": "/v1/memecoin/wallet/:wallet/pnl",
+  "group": "Wallet",
+  "what": "What a wallet spent and got back on one coin: realised profit, open position, in SOL and USD.",
+  "price": 0.003,
+  "params": [
+   {
+    "name": "wallet",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   },
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.wallet-age",
+  "method_name": "walletAge",
+  "method": "GET",
+  "path": "/v1/memecoin/wallet/:wallet/age",
+  "group": "Wallet",
+  "what": "When a wallet first appeared on chain, and whether it is brand new (under a day old).",
+  "price": 0.001,
+  "params": [
+   {
+    "name": "wallet",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.price-impact",
+  "method_name": "priceImpact",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/price-impact",
+  "group": "Trade",
+  "what": "How much the price moves if you buy 0.1, 1 or 5 SOL of the coin right now.",
+  "price": 0.003,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.quote",
+  "method_name": "quote",
+  "method": "POST",
+  "path": "/v1/memecoin/quote",
+  "group": "Trade",
+  "what": "What a buy or sell of this coin gets you right now: expected amount, price impact, route and fees.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "body"
+   },
+   {
+    "name": "side",
+    "type": "string",
+    "required": true,
+    "in": "body"
+   },
+   {
+    "name": "amount",
+    "type": "number",
+    "required": true,
+    "in": "body"
+   },
+   {
+    "name": "slippage_bps",
+    "type": "number",
+    "required": false,
+    "in": "body"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.swap",
+  "method_name": "swap",
+  "method": "POST",
+  "path": "/v1/memecoin/swap",
+  "group": "Trade",
+  "what": "A buy or sell as an unsigned transaction for your wallet to sign. We never hold keys. Simulated first.",
+  "price": 0.005,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "body"
+   },
+   {
+    "name": "side",
+    "type": "string",
+    "required": true,
+    "in": "body"
+   },
+   {
+    "name": "wallet",
+    "type": "string",
+    "required": true,
+    "in": "body"
+   },
+   {
+    "name": "amount",
+    "type": "number",
+    "required": false,
+    "in": "body"
+   },
+   {
+    "name": "slippage_bps",
+    "type": "number",
+    "required": false,
+    "in": "body"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.pads",
+  "method_name": "pads",
+  "method": "GET",
+  "path": "/v1/memecoin/pads",
+  "group": "Launchpads",
+  "what": "Every launchpad we recognise, its program, and whether its curve is decoded from chain or only detected.",
+  "price": 0.001,
+  "params": []
+ },
+ {
+  "id": "memecoin.launchpad",
+  "method_name": "launchpad",
+  "method": "GET",
+  "path": "/v1/memecoin/token/:mint/launchpad",
+  "group": "Launchpads",
+  "what": "Which launchpad a coin was launched on, how we know, its curve account and its creator.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "mint",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.pad-launches",
+  "method_name": "padLaunches",
+  "method": "GET",
+  "path": "/v1/memecoin/pads/:pad/launches",
+  "group": "Launchpads",
+  "what": "The newest coins seen on one launchpad, newest first, with creator, market cap and curve %.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "pad",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "in": "query"
+   }
+  ]
+ },
+ {
+  "id": "memecoin.pad-stats",
+  "method_name": "padStats",
+  "method": "GET",
+  "path": "/v1/memecoin/pads/:pad/stats",
+  "group": "Launchpads",
+  "what": "One launchpad's recent launches counted: how many, its share of all pads, how many graduated.",
+  "price": 0.002,
+  "params": [
+   {
+    "name": "pad",
+    "type": "string",
+    "required": true,
+    "in": "path"
+   }
+  ]
+ }
+]
